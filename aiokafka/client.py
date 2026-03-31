@@ -435,6 +435,7 @@ class AIOKafkaClient:
             log.error("Unable connect to node with id %s: %s", node_id, err)
             # Connection failures imply that our metadata is stale, so
             # let's refresh
+            await asyncio.sleep(self._retry_backoff)
             self.force_metadata_update()
             return None
         else:
